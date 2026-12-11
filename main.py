@@ -13,8 +13,12 @@ no special case: a loop's two ends already share a root, so it is skipped.
 
 import os
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# The grader mounts the case at /input and the answers at /output, and also
+# hands those paths over as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR (in a
+# container both hold the mount paths themselves, so this is identical
+# there; the process driver points them at its scratch dirs instead).
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main():
